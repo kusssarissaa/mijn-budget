@@ -31,7 +31,7 @@
 <section class="card wide"><p class="note">Dit bestand bewaart je gegevens lokaal in deze browser op dit apparaat. Het koppelt niet aan je bank en synchroniseert niet automatisch. Maak af en toe een reservekopie door je gegevens niet te wissen.</p><button class="soft" id="reset">Alle gegevens wissen</button></section>
 </main>
 <script>
-const KEY='mijn-budget-compleet-v1', months=['Januari','Februari','Maart','April','Mei','Juni','Juli','Augustus','September','Oktober','November','December'];
+const KEY='budget-2027-compleet-v1', months=['Januari','Februari','Maart','April','Mei','Juni','Juli','Augustus','September','Oktober','November','December'];
 const seed=[['Boodschappen',450],['Benzine',377.05],['Vaste lasten',366.30],['Sigaretten',150],['Shoppen',50],['Leuke dingen / uitjes',100],['Eten bestellen',40],['Cadeautjes',25],['Onvoorzien',75]];
 let d=JSON.parse(localStorage.getItem(KEY)||'null')||{income:2194.68,goal:3500,saved:0,roundSaved:0,roundCount:0,month:0,cats:seed.map(([name,budget])=>({name,budget})),items:[],carry:Array(12).fill(0)};
 d.extraAllocations=d.extraAllocations||Array.from({length:12},()=>({}));
@@ -58,7 +58,7 @@ add.onclick=()=>{let n=newName.value.trim(),v=+newBudget.value;if(!n||d.cats.som
 saveBtn.onclick=()=>{let v=+saveAmount.value;if(v>0){let already=d.monthlySavings[d.month]||0,extras=d.extraAllocations[d.month]||{},free=d.income-d.cats.reduce((sum,c)=>sum+c.budget+(extras[c.name]||0),0)-already;if(v>free+0.001)return alert('Je hebt deze maand nog '+money(Math.max(0,free))+' beschikbaar om te sparen.');d.saved+=v;d.monthlySavings[d.month]=already+v;saveAmount.value='';showMotivation(v>=50?'WHOEHOE! 🎉 Je hebt '+money(v)+' gespaard. Je komt dichter bij je doel van €3.500!':'Lekker bezig! 💛 Weer '+money(v)+' dichter bij je spaardoel.');save()}};
 withdrawBtn.onclick=()=>{let v=+withdrawAmount.value;if(v>0){if(v>d.saved)return alert('Je kunt niet meer opnemen dan er in je gewone spaarpot zit.');d.saved-=v;withdrawAmount.value='';save()}};
 roundWithdrawBtn.onclick=()=>{let v=+roundWithdrawAmount.value;if(v>0){if(v>(d.roundSaved||0))return alert('Je kunt niet meer opnemen dan er in de afrondchallenge zit.');d.roundSaved-=v;roundWithdrawAmount.value='';save()}};
-allocateBtn.onclick=()=>{let name=allocatePot.value,v=+allocateAmount.value;if(!name||!(v>0))return alert('Kies een potje en vul een bedrag in.');let extras=d.extraAllocations[d.month]||(d.extraAllocations[d.month]={}),free=d.income-d.cats.reduce((sum,c)=>sum+c.budget+(extras[c.name]||0),0);if(v>free+0.001)return alert('Dit bedrag is hoger dan je deze maand nog te verdelen hebt.');extras[name]=(extras[name]||0)+v;allocateAmount.value='';save()};
+allocateBtn.onclick=()=>{let name=allocatePot.value,v=+allocateAmount.value;if(!name||!(v>0))return alert('Kies een potje en vul een bedrag in.');let extras=d.extraAllocations[d.month]||(d.extraAllocations[d.month]={}),free=d.income-d.cats.reduce((sum,c)=>sum+c.budget+(extras[c.name]||0),0)-(d.monthlySavings[d.month]||0);if(v>free+0.001)return alert('Dit bedrag is hoger dan je deze maand nog te verdelen hebt.');extras[name]=(extras[name]||0)+v;allocateAmount.value='';save()};
 function drawYear(){
  const totalSpent=d.items.reduce((a,x)=>a+x.amount,0);
  const totalSaved=d.saved||0;
