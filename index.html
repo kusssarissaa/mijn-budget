@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#efe2d8"><title>Mijn budget</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#efe2d8">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf7f2;color:#403832;font:16px system-ui}header{background:#efe2d8;padding:22px 18px;border-radius:0 0 22px 22px}h1{margin:0;font-size:25px}main{max-width:760px;margin:auto;padding:14px;display:grid;gap:12px}.card{background:white;border:1px solid #eee5de;border-radius:17px;padding:15px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.muted,.note{color:#857970;font-size:13px}.big{font-size:27px;font-weight:750}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}input,select,button{width:100%;padding:11px;border:1px solid #eee5de;border-radius:11px;font:inherit;margin:4px 0;background:white;color:#403832}button{background:#9a7865;color:white;border:0;font-weight:650}.soft{background:#efe2d8;color:#403832}.track{height:8px;background:#f0ebe6;border-radius:8px;margin:7px 0;overflow:hidden}.fill{height:100%;background:#718a70}.cat{padding:10px 0;border-bottom:1px solid #eee5de}.small{width:auto;padding:6px 9px;font-size:12px}.expense{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee5de}.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:4px}.tabs button{min-width:76px;width:auto;white-space:nowrap}.tabs .active{background:#718a70;color:white}.note{line-height:1.45}@media(min-width:600px){main{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+</style></head><body>
+<header><h1>Mijn budget 🌷</h1><div class="muted">Jouw geld, verdeeld over 12 maanden en eigen potjes.</div></header>
+<main>
+<section class="card wide" id="motivation" style="background:#f2e9df;border-color:#eadbce"><div id="motivationText"><b>Je bent lekker bezig! 🌷</b><div class="muted">Elke stap telt.</div></div></section>
+<section class="card wide"><div class="row"><div><div class="muted">Maandinkomen (richtbedrag)</div><div class="big" id="incomeView"></div></div><div style="text-align:right"><div class="muted">Vrij na budgetten</div><div class="big" id="freeView"></div></div></div><div class="grid"><input id="income" type="number" step=".01" aria-label="Maandinkomen" placeholder="Maandinkomen (€)"><button class="soft" id="incomeSave">Inkomen aanpassen</button></div><p class="note">Het inkomen is voorlopig ingesteld op € 2.194,68. Pas dit aan als je werkelijke bedrag anders is.</p></section>
+<section class="card wide"><div class="tabs"><button class="active" id="monthTab">Maand</button><button class="soft" id="yearTab">Jaaroverzicht</button></div></section>
+<section id="monthPage">
+<section class="card wide"><h3>Kies je maand</h3><div class="tabs" id="months"></div><div class="row"><b id="monthName"></b><span class="muted" id="monthAvailable"></span></div></section>
+<section class="card wide"><h3>Mijn vrije bedrag verdelen 💛</h3>
+<div class="row"><span class="muted">Nog te verdelen</span><strong id="unassignedView"></strong></div>
+<div class="grid"><select id="allocatePot"></select><input id="allocateAmount" type="number" min=".01" step=".01" placeholder="Bedrag (€)"></div>
+<button class="soft" id="allocateBtn">Zet bedrag in dit potje</button>
+<p class="note">Je kiest zelf waar je vrije geld naartoe gaat. Het bedrag wordt bij het gekozen maandpotje opgeteld.</p>
+</section>
+<section class="card"><div class="muted">Nog beschikbaar in deze maand</div><div class="big" id="left"></div><div class="muted">Totaal maandbudget <b id="budgetTotal"></b></div></section>
+<section class="card"><h3>Spaarpot ✨</h3><div class="big" id="saved"></div><div class="muted">Totaal spaargeld · deze maand ingelegd: <b id="monthSavings"></b></div><div class="muted">Totaal spaardoel <span id="goalText"></span> · maanddoel €350 (geen maximum)</div><div class="track"><div class="fill" id="savingProgress"></div></div><div class="grid"><div class="muted" style="padding:11px">Totaal spaardoel: <b>€ 3.500</b></div><input id="saveAmount" type="number" min=".01" step=".01" placeholder="Hoeveel wil je sparen? (€)"></div><button class="soft" id="saveBtn">Bij spaargeld zetten</button><div class="grid"><input id="withdrawAmount" type="number" min=".01" step=".01" placeholder="Bedrag opnemen (€)"><button class="soft" id="withdrawBtn">Uit spaarpot halen</button></div><p class="note">Je maandelijkse spaardoel is €350 (dit is geen maximum). Het totale spaardoel is €3.500. Je kunt geld inleggen en opnemen.</p></section>
+<section class="card wide"><h3>Mijn potjes</h3><div id="cats"></div><div class="grid"><input id="newName" placeholder="Nieuw potje"><input id="newBudget" type="number" placeholder="Budget per maand (€)"></div><button class="soft" id="add">+ Potje toevoegen</button></section>
+<section class="card"><h3>Uitgave toevoegen</h3><form id="form"><input id="amount" type="number" min=".01" step=".01" placeholder="Bedrag (€)" required><select id="category"></select><input id="noteField" placeholder="Waarvoor? (optioneel)"><button>Uitgave opslaan</button></form><p class="note">Afrondchallenge staat aan: het bedrag wordt naar de volgende hele euro afgerond en het verschil gaat naar je aparte afrondpot.</p></section>
+<section class="card"><h3>Afrondchallenge 🌱</h3><div class="big" id="roundSaved"></div><div class="muted">Totaal gespaard met afronden · <span id="roundCount"></span> uitgaven</div><div class="grid"><input id="roundWithdrawAmount" type="number" min=".01" step=".01" placeholder="Bedrag opnemen (€)"><button class="soft" id="roundWithdrawBtn">Uit afrondpot halen</button></div><p class="note">Geen spaardoel: alleen je opgebouwde saldo. Opnemen verandert je gewone spaarpot niet.</p></section>
+
+<section class="card wide"><h3>Uitgaven van <span id="expenseMonth"></span></h3><div id="expenses" class="muted">Nog geen uitgaven.</div></section>
+</section>
+<section class="card wide" id="yearPage" style="display:none"><h3>Jaaroverzicht</h3><div id="yearTotals"></div><h4>Alle categorieën</h4><div id="yearCats"></div></section>
+<section class="card wide"><p class="note">Dit bestand bewaart je gegevens lokaal in deze browser op dit apparaat. Het koppelt niet aan je bank en synchroniseert niet automatisch. Maak af en toe een reservekopie door je gegevens niet te wissen.</p><button class="soft" id="reset">Alle gegevens wissen</button></section>
+</main>
+<script>
+const KEY='mijn-budget-compleet-v1', months=['Januari','Februari','Maart','April','Mei','Juni','Juli','Augustus','September','Oktober','November','December'];
+const seed=[['Boodschappen',450],['Benzine',377.05],['Vaste lasten',366.30],['Sigaretten',150],['Shoppen',50],['Leuke dingen / uitjes',100],['Eten bestellen',40],['Cadeautjes',25],['Onvoorzien',75]];
+let d=JSON.parse(localStorage.getItem(KEY)||'null')||{income:2194.68,goal:3500,saved:0,roundSaved:0,roundCount:0,month:0,cats:seed.map(([name,budget])=>({name,budget})),items:[],carry:Array(12).fill(0)};
+d.extraAllocations=d.extraAllocations||Array.from({length:12},()=>({}));
+d.monthlySavings=d.monthlySavings||Array(12).fill(0);
+// Nieuwe afgesproken startinstellingen: werkelijk spaarsaldo begint op nul.
+d.goal=3500; if(!d.savingsResetForGoal3500){d.saved=0;d.monthlySavings=Array(12).fill(0);d.savingsResetForGoal3500=true;} d.monthlySavings=d.monthlySavings||Array(12).fill(0);
+// Een eerder automatisch toegevoegd vast spaarpotje wordt niet langer verplicht gebruikt.
+d.cats=d.cats.filter(c=>c.name!=='Sparen');
+// Potje voor uitgaven die niet bij een vaste categorie horen; geen vast maandbudget.
+if(!d.cats.some(c=>c.name.toLowerCase()==='overige uitgaven'))d.cats.push({name:'Overige uitgaven',budget:0});
+const money=n=>new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'}).format(n||0),spent=name=>d.items.filter(x=>x.month===d.month&&x.cat===name).reduce((s,x)=>s+(x.roundedAmount??x.amount),0),save=()=>{localStorage.setItem(KEY,JSON.stringify(d));draw()};
+function draw(){let extras=d.extraAllocations[d.month]||{},total=d.cats.reduce((s,c)=>s+c.budget+(extras[c.name]||0),0),savedThisMonth=d.monthlySavings[d.month]||0,used=d.items.filter(x=>x.month===d.month).reduce((s,x)=>s+(x.roundedAmount??x.amount),0),available=total-used+(d.carry[d.month]||0);
+incomeView.textContent=money(d.income);freeView.textContent=money(d.income-total-savedThisMonth);document.getElementById('unassignedView').textContent=money(d.income-total-savedThisMonth);income.value=d.income;
+let ap=document.getElementById('allocatePot');ap.innerHTML='';d.cats.forEach(c=>{let o=document.createElement('option');o.value=c.name;o.textContent=c.name;ap.append(o)});left.textContent=money(available);budgetTotal.textContent=money(total);monthName.textContent=months[d.month]+' 2027';monthAvailable.textContent='Meegenomen: '+money(d.carry[d.month]||0);expenseMonth.textContent=months[d.month];
+monthsEl();cats.innerHTML='';d.cats.forEach(c=>{let monthExtra=extras[c.name]||0,monthBudget=c.budget+monthExtra,s=spent(c.name),el=document.createElement('div');el.className='cat';el.innerHTML='<div class="row"><b></b><span></span></div><div class="track"><div class="fill"></div></div><div class="row muted"><span></span><button class="small soft">Budget wijzigen</button></div>';el.querySelector('b').textContent=c.name;el.querySelector('.row span').textContent=money(monthBudget-s)+' over';el.querySelector('.fill').style.width=(monthBudget?Math.min(100,s/monthBudget*100):0)+'%';el.querySelectorAll('.row')[1].querySelector('span').textContent=money(s)+' uitgegeven van '+money(monthBudget);el.querySelector('button').onclick=()=>{let v=prompt('Nieuw maandbudget voor '+c.name,c.budget);if(v!==null&&!isNaN(+v)&&+v>=0){c.budget=+v;save()}};cats.append(el)});
+(()=>{let el=document.getElementById('category'),old=el.value;el.innerHTML='';d.cats.forEach(c=>{let o=document.createElement('option');o.value=c.name;o.textContent=c.name;el.append(o)});if([...el.options].some(o=>o.value===old))el.value=old})();
+expenses.innerHTML='';let its=d.items.filter(x=>x.month===d.month).slice().reverse();if(!its.length)expenses.textContent='Nog geen uitgaven.';its.forEach(x=>{let el=document.createElement('div');el.className='expense';let a=document.createElement('span'),b=document.createElement('b');a.textContent=x.cat+(x.note?' · '+x.note:'');b.textContent='− '+money(x.roundedAmount??x.amount)+(x.roundedAmount!==undefined&&x.roundedAmount>x.amount?' (incl. afronding)':'');el.append(a,b);expenses.append(el)});
+saved.textContent=money(d.saved);document.getElementById('monthSavings').textContent=money(d.monthlySavings[d.month]||0);goalText.textContent=money(d.goal);roundSaved.textContent=money(d.roundSaved);roundCount.textContent=d.roundCount;savingProgress.style.width=Math.min(100,d.goal?d.saved/d.goal*100:0)+'%';
+}
+function monthsEl(){let el=document.getElementById('months');el.innerHTML='';months.forEach((m,i)=>{let b=document.createElement('button');b.textContent=m.slice(0,3);b.className=i===d.month?'active':'soft';b.onclick=()=>{d.month=i;save()};el.append(b)})}
+document.getElementById('incomeSave').onclick=()=>{d.income=Math.max(0,+income.value||0);save()};
+form.onsubmit=e=>{e.preventDefault();let v=+amount.value,rounded=Math.ceil(v-1e-9),change=Math.round((rounded-v)*100)/100,catName=category.value;d.items.push({amount:v,roundedAmount:rounded,cat:catName,note:noteField.value.trim(),month:d.month});if(change>0){d.roundSaved=(d.roundSaved||0)+change;d.roundCount=(d.roundCount||0)+1}let cat=d.cats.find(c=>c.name===catName),spent=d.items.filter(x=>x.month===d.month&&x.cat===catName).reduce((s,x)=>s+(x.roundedAmount??x.amount),0),remaining=(cat?.budget||0)+((d.extraAllocations[d.month]||{})[catName]||0)-spent;let msg=remaining>=0?`Goed gedaan! 🌷 Je hebt ${catName.toLowerCase()} betaald en nog ${money(remaining)} in dit potje.`:`Oeps, je zit ${money(-remaining)} boven je budget voor ${catName.toLowerCase()}. Je houdt het goed bij!`;showMotivation(msg);form.reset();save()};
+add.onclick=()=>{let n=newName.value.trim(),v=+newBudget.value;if(!n||d.cats.some(c=>c.name.toLowerCase()===n.toLowerCase()))return alert('Vul een unieke naam in.');d.cats.push({name:n,budget:Math.max(0,v)});newName.value='';newBudget.value='';save()};
+saveBtn.onclick=()=>{let v=+saveAmount.value;if(v>0){let already=d.monthlySavings[d.month]||0,extras=d.extraAllocations[d.month]||{},free=d.income-d.cats.reduce((sum,c)=>sum+c.budget+(extras[c.name]||0),0)-already;if(v>free+0.001)return alert('Je hebt deze maand nog '+money(Math.max(0,free))+' beschikbaar om te sparen.');d.saved+=v;d.monthlySavings[d.month]=already+v;saveAmount.value='';showMotivation(v>=50?'WHOEHOE! 🎉 Je hebt '+money(v)+' gespaard. Je komt dichter bij je doel van €3.500!':'Lekker bezig! 💛 Weer '+money(v)+' dichter bij je spaardoel.');save()}};
+withdrawBtn.onclick=()=>{let v=+withdrawAmount.value;if(v>0){if(v>d.saved)return alert('Je kunt niet meer opnemen dan er in je gewone spaarpot zit.');d.saved-=v;withdrawAmount.value='';save()}};
+roundWithdrawBtn.onclick=()=>{let v=+roundWithdrawAmount.value;if(v>0){if(v>(d.roundSaved||0))return alert('Je kunt niet meer opnemen dan er in de afrondchallenge zit.');d.roundSaved-=v;roundWithdrawAmount.value='';save()}};
+allocateBtn.onclick=()=>{let name=allocatePot.value,v=+allocateAmount.value;if(!name||!(v>0))return alert('Kies een potje en vul een bedrag in.');let extras=d.extraAllocations[d.month]||(d.extraAllocations[d.month]={}),free=d.income-d.cats.reduce((sum,c)=>sum+c.budget+(extras[c.name]||0),0);if(v>free+0.001)return alert('Dit bedrag is hoger dan je deze maand nog te verdelen hebt.');extras[name]=(extras[name]||0)+v;allocateAmount.value='';save()};
+function drawYear(){
+ const totalSpent=d.items.reduce((a,x)=>a+x.amount,0);
+ const totalSaved=d.saved||0;
+ yearTotals.innerHTML='<p>Inkomen per jaar: <b>'+money(d.income*12)+'</b></p><p>Totaal uitgegeven: <b>'+money(totalSpent)+'</b></p><p>Huidig spaargeld: <b>'+money(totalSaved)+'</b></p>';
+ yearCats.innerHTML='';
+ d.cats.forEach(c=>{const sum=d.items.filter(x=>x.cat===c.name).reduce((a,x)=>a+(x.roundedAmount??x.amount),0);const el=document.createElement('div');el.className='expense';const a=document.createElement('span'),b=document.createElement('b');a.textContent=c.name;b.textContent=money(sum);el.append(a,b);yearCats.append(el)});
+ const round=document.createElement('div');round.className='expense';round.innerHTML='<span>Afrondchallenge</span><b>'+money(d.roundSaved)+'</b>';yearCats.append(round);
+}
+monthTab.onclick=()=>{monthPage.style.display='block';yearPage.style.display='none';monthTab.className='active';yearTab.className='soft'};
+yearTab.onclick=()=>{drawYear();monthPage.style.display='none';yearPage.style.display='block';yearTab.className='active';monthTab.className='soft'};
+reset.onclick=()=>{if(confirm('Weet je zeker dat je alle budgetgegevens wilt wissen?')){localStorage.removeItem(KEY);location.reload()}};
+draw();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+}
+</script></body></html>

@@ -1,0 +1,12 @@
+MIJN BUDGET — APP-BESTANDEN
+
+Dit pakket bevat:
+- index.html: jouw bestaande budgetplanner, met de naam 'Mijn budget'
+- manifest.webmanifest: instellingen voor installatie als app
+- service-worker.js: offline cache voor de app-shell
+- icon.svg: startschermicoon
+
+BELANGRIJK
+Om op Android als installeerbare app te werken, moeten deze bestanden samen op een HTTPS-webadres staan.
+Een lokaal geopend HTML-bestand of een bestand://-adres kan geen volledige PWA-installatie bieden.
+De ingevoerde budgetgegevens worden lokaal in de browser opgeslagen. Ze synchroniseren niet automatisch tussen apparaten.
